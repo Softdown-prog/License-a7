@@ -2,7 +2,11 @@
 
 Portal de licenciamento da suíte Softdown de ferramentas para desenvolvimento de jogos. Front-end SPA Angular 22 (standalone, TypeScript estrito, signals, Router, HttpClient), sem SSR e sem back-end embutido. Interface em português brasileiro, responsiva e sem dependências externas de UI.
 
-## O que está incluído
+## Fase atual — apresentação comercial
+
+A interface pública é um catálogo roxo e branco, sem preço fixo, checkout ou pagamento online. Todas as modalidades são negociadas diretamente; o contato oficial é softloady@gmail.com. A configuração `presentationOnly: true` oculta as rotas de conta e avaliação até definição do back-end; as páginas já implementadas permanecem disponíveis no código para ativação futura. Não há rota pública de pagamento mesmo ao habilitar a área de cliente. Os modelos, testes do mock e o contrato de pagamentos anteriores são apenas referências para uma fase futura, não uma oferta ativa.
+
+## O que está incluído no código
 
 - Catálogo da suíte (Asset Forge 2D, Dataset Forge, CH Blender e SoftVideo) com três faixas, preços e limites vindos do mesmo contrato da API.
 - Cadastro e login; área protegida por guard de autenticação.
@@ -27,9 +31,9 @@ npm install
 npm start
 ```
 
-Acesse http://localhost:4200. A barra de demonstração permanece visível. Use o botão "Entrar com conta de demonstração", ou cadastre uma conta fictícia. A senha não é armazenada nem validada no mock; jamais use credenciais reais. Dados demonstrativos ficam no navegador, separados por conta. Se o armazenamento estiver indisponível, a demonstração opera em memória. Para reiniciar o mock, limpe os dados locais do site.
+Acesse http://localhost:4200. A barra de demonstração permanece visível. Para testar as telas de conta e avaliação apenas em desenvolvimento, configure `presentationOnly: false`. A senha não é armazenada nem validada no mock; jamais use credenciais reais. Dados demonstrativos ficam no navegador, separados por conta. Se o armazenamento estiver indisponível, a demonstração opera em memória. Para reiniciar o mock, limpe os dados locais do site.
 
-Fluxo manual sugerido: catálogo → escolha Comercial por projeto → login → nome do projeto → pagamento simulado → aprovação → área do cliente → download de teste → histórico → avaliação, aceitando termos. O cancelamento não cria licença. A avaliação é única por conta neste mock.
+Fluxo público atual: catálogo → modalidade sob consulta → contato por e-mail. A área do cliente e avaliação estão preparadas para desenvolvimento futuro, mas não são expostas com `presentationOnly: true`. Não há checkout público.
 
 ## Configuração da API
 

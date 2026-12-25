@@ -1,6 +1,8 @@
 export interface PortalEnvironment {
   production: boolean;
   mock: boolean;
+  presentationOnly: boolean;
+  contactEmail: string;
   apiBaseUrl: string;
   endpoints: {
     catalog: string; login: string; register: string; session: string; logout: string;

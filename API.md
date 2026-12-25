@@ -1,5 +1,7 @@
 # Contrato esperado da API NestJS — v1
 
+> Fase atual: apenas apresentação de catálogo. As rotas de pagamento são especificações reservadas para decisão futura; não estão expostas na interface pública nem devem ser habilitadas agora. O contato comercial é softloady@gmail.com.
+
 O Angular usa o prefixo /api/v1 configurável. Todas as datas são ISO 8601 UTC. Valores monetários são centavos inteiros BRL. Os nomes dos campos são exatamente os de src/app/core/models.ts. As respostas JSON devem ser diretas, sem envelope {data: ...}, salvo alteração explícita na fachada PortalApi. O servidor é a autoridade sobre contas, preços, licenças, instalações, prazos, pagamentos e direitos de download.
 
 ## Endpoints
