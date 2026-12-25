@@ -8,7 +8,7 @@ A interface pública é um catálogo roxo e branco, sem preço fixo, checkout ou
 
 ## Páginas institucionais
 
-Rotas públicas: `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
+Rotas públicas: `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
 
 ## O que está incluído no código
 
@@ -85,7 +85,7 @@ npm test
 npm run check
 ```
 
-Os nove testes incluídos utilizam o runner nativo do Node 24 e exercitam o backend mock e validação de URLs, sem instalação adicional. npm run check executa testes e dois builds. Após uma instalação bem-sucedida, confirme package-lock.json e faça commit dele para builds reprodutíveis; a versão inicial não possui lockfile porque o registro npm retornou HTTP 403 no ambiente em que foi gerada. Os nove testes passaram nesta revisão, incluindo o bloqueio de pedidos sem preço e a configuração de apresentação sem checkout. O build Angular e a validação visual pelo navegador ainda precisam ser executados em ambiente com acesso ao npm. Nenhuma API NestJS, cobrança Mercado Pago ou download de R2 real foi acionado; nenhum deploy foi feito.
+Os dez testes incluídos utilizam o runner nativo do Node 24 e exercitam o backend mock e validação de URLs, sem instalação adicional. npm run check executa testes e dois builds. Após uma instalação bem-sucedida, confirme package-lock.json e faça commit dele para builds reprodutíveis; a versão inicial não possui lockfile porque o registro npm retornou HTTP 403 no ambiente em que foi gerada. Os dez testes passaram nesta revisão, incluindo o bloqueio de pedidos sem preço e a configuração de apresentação sem checkout. O build Angular e a validação visual pelo navegador ainda precisam ser executados em ambiente com acesso ao npm. Nenhuma API NestJS, cobrança Mercado Pago ou download de R2 real foi acionado; nenhum deploy foi feito.
 
 ## Organização
 

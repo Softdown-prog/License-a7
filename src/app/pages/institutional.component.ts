@@ -25,6 +25,7 @@ const pages:Record<string,InstitutionalPage>={
     sections:[
       {heading:'Contato comercial',text:'O catálogo apresenta as ferramentas e direciona consultas ao e-mail de contato. Nesta fase, não há cadastro público, processamento de pagamentos nem formulário que peça dados de cartão no portal.'},
       {heading:'Comunicações por e-mail',text:'Ao entrar em contato, envie apenas os dados necessários para explicar sua necessidade de licenciamento. Evite enviar senhas, credenciais ou informações confidenciais de terceiros.'},
+      {heading:'Cookies e armazenamento local',text:'O código do catálogo não inclui ferramentas de publicidade ou análise de navegação nesta versão. O aviso de privacidade pode salvar apenas uma preferência no armazenamento local para lembrar que foi fechado. Você pode removê-la ao limpar os dados do site no navegador. Esse aviso não é um aceite de cookies opcionais.'},
       {heading:'Serviços técnicos',text:'A hospedagem e o serviço de e-mail podem tratar dados técnicos ou de comunicação segundo suas respectivas políticas. Os procedimentos detalhados de tratamento de dados, retenção e exercício de direitos serão definidos antes da disponibilização de contas e serviços comerciais no portal.'},
       {heading:'Dúvidas',text:'Questões sobre a apresentação do catálogo e o tratamento das informações enviadas à Softdown podem ser encaminhadas ao contato comercial indicado abaixo.'}
     ]}

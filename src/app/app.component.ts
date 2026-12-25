@@ -3,9 +3,10 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { environment } from '../environments/environment';
 import { AuthService } from './core/auth.service';
 import { formatError } from './core/security';
+import { CookieNoticeComponent } from './cookie-notice.component';
 
 @Component({
-  selector:'sd-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet],
+  selector:'sd-root',standalone:true,imports:[RouterLink,RouterLinkActive,RouterOutlet,CookieNoticeComponent],
   template:`
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="topbar"><div class="shell nav">
@@ -20,6 +21,7 @@ import { formatError } from './core/security';
     @if(error()){<div class="shell"><p class="notice error" role="alert">{{error()}}</p></div>}
     <main id="conteudo" class="shell main"><router-outlet /></main>
     <footer class="footer"><div class="shell footer-inner"><div><strong>Softdown</strong><p>Ferramentas para quem constrói jogos.</p></div><div class="footer-links"><a routerLink="/">Catálogo</a>@if(!presentationOnly){<a routerLink="/avaliacao">Avaliação de 30 dias</a><a routerLink="/cliente">Minhas licenças</a>}<a routerLink="/sobre">Sobre</a><a routerLink="/licenciamento">Licenciamento</a><a routerLink="/faq">FAQ</a><a routerLink="/privacidade">Privacidade</a><a routerLink="/contato">Contato</a><a [href]="contactHref">{{email}}</a></div><span>© {{year}} Softdown</span></div></footer>
+    <sd-cookie-notice />
   `
 })
 export class AppComponent {

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {NOTICE_KEY, noticeDismissed, rememberNotice} from '../src/app/core/notice-preference.ts';
 import {MockBackend} from '../src/app/core/mock-backend.ts';
 import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
 
@@ -69,4 +70,15 @@ test('apresentação pública sem checkout e com páginas institucionais',()=>{
   assert.match(env,/presentationOnly: true/);assert.match(prod,/presentationOnly: true/);
   assert.match(env,/softloady@gmail\.com/);assert.match(prod,/softloady@gmail\.com/);
   const catalog=read('../src/app/pages/catalog.component.ts');assert.match(catalog,/Sob consulta/);assert.doesNotMatch(catalog,/priceCents|\['\/checkout'/);
+});
+
+test('aviso de privacidade guarda somente preferência de fechamento e tolera armazenamento indisponível',()=>{
+ const data=new Map();const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ assert.equal(noticeDismissed(storage),false);rememberNotice(storage);assert.equal(noticeDismissed(storage),true);
+ assert.deepEqual([...data.entries()],[[NOTICE_KEY,'read']]);
+ const unavailable={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')}};
+ assert.equal(noticeDismissed(unavailable),false);assert.doesNotThrow(()=>rememberNotice(unavailable));
+ assert.equal(noticeDismissed(null),false);assert.doesNotThrow(()=>rememberNotice(null));
+ const app=readFileSync(new URL('../src/app/app.component.ts',import.meta.url),'utf8');
+ assert.match(app,/<sd-cookie-notice\s*\/>/);
 });
