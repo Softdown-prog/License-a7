@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "license-a7": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "sd",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/license-a7",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"],
+            "baseHref": "/"
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [{"replace":"src/environments/environment.ts","with":"src/environments/environment.production.ts"}],
+              "optimization": true,
+              "outputHashing": "all",
+              "budgets": [{"type":"initial","maximumWarning":"600kB","maximumError":"1MB"}]
+            },
+            "demo": {
+              "optimization": true,
+              "outputHashing": "all"
+            },
+            "development": {"optimization": false, "sourceMap": true, "extractLicenses": false}
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {"buildTarget":"license-a7:build:development"},
+            "production": {"buildTarget":"license-a7:build:production"}
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

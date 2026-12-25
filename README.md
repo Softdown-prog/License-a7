@@ -1,0 +1,91 @@
+# Softdown | License A7
+
+Portal de licenciamento da suíte Softdown de ferramentas para desenvolvimento de jogos. Front-end SPA Angular 22 (standalone, TypeScript estrito, signals, Router, HttpClient), sem SSR e sem back-end embutido. Interface em português brasileiro, responsiva e sem dependências externas de UI.
+
+## O que está incluído
+
+- Catálogo da suíte (Asset Forge 2D, Dataset Forge, CH Blender e SoftVideo) com três faixas, preços e limites vindos do mesmo contrato da API.
+- Cadastro e login; área protegida por guard de autenticação.
+- Checkout: criação de pedido na API e redirecionamento para um domínio Mercado Pago autorizado; tela de retorno consulta o estado do pedido no servidor.
+- Área do cliente: licenças, chave, instalações usadas/permitidas, status, datas e histórico de solicitações de download.
+- Download: botão que pede à API um link assinado, valida o domínio e a validade e encaminha ao navegador. Nenhum link de arquivos reais fica no catálogo, configuração ou armazenamento local.
+- Avaliação de 30 dias: termos versionados, aceite explícito, identificação do projeto e criação pela API.
+- Modo demonstração: simula todas as telas, pagamento, licença, avaliação e download de um pequeno arquivo de texto fictício. Nada é cobrado e os produtos reais não são distribuídos.
+
+**Os valores de R$ 99,00, R$ 499,00 e R$ 149,90/mês, instalações e termos em modo mock são apenas exemplos de interface, não preços ou condições comerciais aprovados.** Substitua pelos valores e pelos termos aprovados no servidor antes de operar comercialmente. A simples publicação deste front-end não concede licença sobre as ferramentas do pacote.
+
+## Requisitos
+
+- Node.js 24.15+ (recomendado 24.24.0, definido em .nvmrc).
+- npm 11 ou compatível.
+- Angular CLI 22 e TypeScript 6.0 instalados localmente pelas dependências de package.json. As faixas resolvem a versão estável disponível da linha Angular 22. A página oficial de [compatibilidade de versões](https://angular.dev/reference/versions) descreve os requisitos.
+
+## Rodar localmente (mock)
+
+```bash
+npm install
+npm start
+```
+
+Acesse http://localhost:4200. A barra de demonstração permanece visível. Use o botão "Entrar com conta de demonstração", ou cadastre uma conta fictícia. A senha não é armazenada nem validada no mock; jamais use credenciais reais. Dados demonstrativos ficam no navegador, separados por conta. Se o armazenamento estiver indisponível, a demonstração opera em memória. Para reiniciar o mock, limpe os dados locais do site.
+
+Fluxo manual sugerido: catálogo → escolha Comercial por projeto → login → nome do projeto → pagamento simulado → aprovação → área do cliente → download de teste → histórico → avaliação, aceitando termos. O cancelamento não cria licença. A avaliação é única por conta neste mock.
+
+## Configuração da API
+
+- src/environments/environment.ts: ambiente de desenvolvimento e de demonstração, mock: true.
+- src/environments/environment.production.ts: ambiente real, mock: false. Configure apiBaseUrl, paymentHosts e downloadHosts antes de publicar.
+- src/environments/environment.model.ts: caminhos configuráveis dos endpoints e tipos de configuração.
+- src/app/core/models.ts: DTOs compartilhados.
+- src/app/core/portal-api.service.ts: única fachada de dados (HTTP real ou MockBackend).
+- src/app/core/auth.service.ts: sessão, login, cadastro e logout, com identidade e CSRF em memória no modo real.
+
+**O build real vem com domínios example.invalid deliberadamente não operacionais.** Troque pelo endereço HTTPS da API NestJS e pelo host exato que assina os objetos R2. Não coloque credenciais de R2, segredos de assinatura, tokens do Mercado Pago ou senhas no Angular. Os valores do environment fazem parte do bundle público.
+
+O front-end usa cookies de sessão HttpOnly emitidos pela API, solicita credenciais via withCredentials e envia X-CSRF-Token em mutações autenticadas. Prefira domínios da mesma organização/site (por exemplo licencas.seudominio.com.br e api-licencas.seudominio.com.br) para evitar limitações de cookies de terceiros. Consulte API.md para o contrato e responsabilidades do servidor.
+
+## Compilar e publicar na Cloudflare Pages
+
+```bash
+# Antes da API estar disponível:
+npm run build:demo
+
+# Depois de configurar e validar a API:
+npm run build
+```
+
+O diretório de saída do builder Angular é **dist/license-a7/browser**. Para Pages, importe o repositório Softdown-prog/License-a7 pelo painel Workers & Pages, opção Pages / integração Git.
+
+| Configuração | Valor |
+|---|---|
+| Branch de produção | main |
+| Framework preset | None (configuração manual) |
+| Root directory | raiz do repositório |
+| Build command, demonstração | npm run build:demo |
+| Build command, API real | npm run build |
+| Build output directory | dist/license-a7/browser |
+| Environment variable NODE_VERSION | 24.24.0 |
+
+Na publicação manual, envie apenas os arquivos resultantes da pasta browser, nunca o diretório src ou node_modules. O Pages fornece fallback SPA para index.html se nenhum arquivo 404.html de nível superior estiver presente; por isso não foi colocado um redirecionamento curinga que possa interceptar arquivos JS/CSS. O arquivo public/_headers é copiado para a saída com cabeçalhos básicos de segurança. Confirme no preview os acessos diretos a /cliente, /avaliacao e /checkout/retorno.
+
+Referências oficiais: [build do Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/), [roteamento SPA do Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [Angular no Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-an-angular-site/).
+
+## Testes e validação
+
+```bash
+npm test
+npm run check
+```
+
+Os oito testes incluídos utilizam o runner nativo do Node 24 e exercitam o backend mock e validação de URLs, sem instalação adicional. npm run check executa testes e dois builds. Após uma instalação bem-sucedida, confirme package-lock.json e faça commit dele para builds reprodutíveis; a versão inicial não possui lockfile porque o registro npm retornou HTTP 403 no ambiente em que foi gerada. Os oito testes passaram. O build Angular e a validação visual pelo navegador ainda precisam ser executados em ambiente com acesso ao npm. Nenhuma API NestJS, cobrança Mercado Pago ou download de R2 real foi acionado; nenhum deploy foi feito.
+
+## Organização
+
+```
+src/app/core/    modelos, autenticação, regras de acesso, API e mock
+src/app/pages/   componentes standalone das telas
+src/environments/ configurações da API e modo de execução
+public/          favicon e cabeçalhos Cloudflare
+tests/           testes do contrato mock e destinos
+API.md           contrato da futura API REST NestJS
+```

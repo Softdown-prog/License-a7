@@ -1,0 +1,33 @@
+{
+  "name": "license-a7",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portal Softdown de licenciamento das ferramentas A7",
+  "scripts": {
+    "start": "ng serve --configuration development",
+    "build": "ng build --configuration production",
+    "build:demo": "ng build --configuration demo",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm test && npm run build && npm run build:demo"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "dependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.0.0",
+    "@angular/cli": "^22.0.0",
+    "@angular/compiler-cli": "^22.0.0",
+    "typescript": "~6.0.0"
+  },
+  "type": "module"
+}

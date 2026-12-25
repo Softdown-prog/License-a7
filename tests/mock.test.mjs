@@ -1,0 +1,65 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {MockBackend} from '../src/app/core/mock-backend.ts';
+import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
+
+function setup(){
+  const storage=new Map();let now=Date.now();
+  const backend=new MockBackend({getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},()=>now);
+  return {backend,storage,advance:ms=>now+=ms};
+}
+const req={name:'Pessoa Teste',email:'teste@example.invalid',password:'demo-only-123'};
+test('catálogo tem quatro ferramentas, três planos e preços em centavos',()=>{
+  const {backend:b}=setup(),c=b.catalog();assert.equal(c.tools.length,4);assert.equal(c.plans.length,3);
+  assert.ok(c.plans.every(p=>Number.isInteger(p.priceCents)&&p.priceCents>0));
+  c.plans[0].priceCents=0;assert.ok(b.catalog().plans[0].priceCents>0);
+});
+test('cadastro e login de demonstração, sem armazenamento de senhas',()=>{
+  const {backend:b,storage}=setup();const session=b.register(req);assert.equal(b.session().customer.id,session.customer.id);
+  assert.ok([...storage.values()].every(value=>!value.includes(req.password)));
+  assert.throws(()=>b.register(req));b.logout();assert.equal(b.session(),null);assert.throws(()=>b.licenses());
+  b.login({email:req.email,password:req.password});assert.equal(b.session().customer.email,req.email);
+});
+test('checkout não libera licença antes da aprovação; confirmação é idempotente',()=>{
+  const {backend:b}=setup();b.register(req);
+  assert.throws(()=>b.checkout({productId:'a7-suite',planId:'commercial'}));
+  const order=b.checkout({productId:'a7-suite',planId:'commercial',projectName:'Meu jogo'});
+  assert.equal(b.licenses().length,0);assert.match(order.checkoutUrl,/^\/checkout\/simulacao\//);
+  assert.equal(b.order(order.orderId).status,'pending');
+  b.settleDemoOrder(order.orderId,true);b.settleDemoOrder(order.orderId,true);
+  assert.equal(b.licenses().length,1);assert.equal(b.order(order.orderId).status,'approved');
+});
+test('cancelamento não cria licença; contas não acessam pedidos de outras contas',()=>{
+  const {backend:b}=setup();b.register(req);
+  const order=b.checkout({productId:'a7-suite',planId:'personal'});b.settleDemoOrder(order.orderId,false);
+  assert.equal(b.licenses().length,0);b.logout();b.register({...req,email:'outra@example.invalid'});
+  assert.throws(()=>b.order(order.orderId));assert.throws(()=>b.settleDemoOrder(order.orderId,true));
+});
+test('avaliação exige aceite e versão vigente, é única e expira em 30 dias',()=>{
+  const {backend:b,advance}=setup();b.register(req);
+  const t=b.evaluationTerms();const trial={productId:'a7-suite',projectName:'Protótipo',acceptedTerms:true,termsVersion:t.version};
+  assert.throws(()=>b.requestTrial({...trial,acceptedTerms:false}));assert.throws(()=>b.requestTrial({...trial,termsVersion:'old'}));
+  const result=b.requestTrial(trial);assert.equal(result.license.tier,'trial');assert.equal(b.licenses()[0].status,'active');
+  assert.throws(()=>b.requestTrial(trial));advance(30*86400000+1);assert.equal(b.licenses()[0].status,'expired');
+  assert.throws(()=>b.downloadLink(result.license.id));
+});
+test('download mock é temporário, só para licença ativa e registra solicitação',()=>{
+  const {backend:b}=setup();b.register(req);assert.throws(()=>b.downloadLink('inexistente'));
+  const trial=b.requestTrial({productId:'a7-suite',projectName:'Teste',acceptedTerms:true,termsVersion:b.evaluationTerms().version});
+  const download=b.downloadLink(trial.license.id);assert.ok(download.url.startsWith('blob:'));assert.equal(b.downloads().length,1);
+  assert.ok(Date.parse(download.expiresAt)>Date.now());assert.ok(validateSignedDownload(download,[],true).startsWith('blob:'));
+  assert.throws(()=>validateSignedDownload(download,[],false));URL.revokeObjectURL(download.url);
+});
+test('validação de destinos externos rejeita protocolos, credenciais, portas e hosts não autorizados',()=>{
+  const host=['www.mercadopago.com.br'];
+  assert.equal(trustedHttpsUrl('https://www.mercadopago.com.br/checkout',host).hostname,host[0]);
+  for(const url of ['http://www.mercadopago.com.br/','javascript:alert(1)','https://www.mercadopago.com.br.evil.invalid/','https://me@www.mercadopago.com.br/','https://www.mercadopago.com.br:444/'])assert.throws(()=>trustedHttpsUrl(url,host));
+  assert.throws(()=>validateSignedDownload({url:'https://www.mercadopago.com.br/abc',expiresAt:'2000-01-01'},host,false));
+});
+test('redirecionamento interno e acesso local à licença',()=>{
+  assert.equal(safeInternalPath('/checkout/commercial?x=1'),'/checkout/commercial?x=1');
+  for(const target of ['//wrong.invalid','https://wrong.invalid','/\\wrong.invalid',null])assert.equal(safeInternalPath(target),'/cliente');
+  const l={status:'active',startsAt:'2026-01-01',expiresAt:null};
+  assert.equal(hasDownloadAccess(l,Date.parse('2026-02-01')),true);
+  assert.equal(hasDownloadAccess({...l,status:'revoked'},Date.parse('2026-02-01')),false);
+});
