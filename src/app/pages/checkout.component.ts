@@ -15,9 +15,9 @@ import { formatError, trustedHttpsUrl, safeInternalPath } from '../core/security
   @if(p.id==='commercial'){<label for="projectName">Nome do projeto comercial</label><input id="projectName" [(ngModel)]="projectName" maxlength="120" placeholder="Nome do seu jogo" required />}
   <p class="fine">O servidor valida o plano, preço e termos aplicáveis antes de gerar o pedido.</p>
   @if(error()){<p class="notice error" role="alert">{{error()}}</p>}
-  <button class="btn primary block" [disabled]="busy() || (p.id==='commercial' && !projectName.trim())" (click)="checkout()">{{busy()?'Criando pedido…':demo?'Iniciar pagamento simulado':'Pagar com Mercado Pago'}} →</button>
+  <button class="btn primary block" [disabled]="busy() || p.priceCents===null || (p.id==='commercial' && !projectName.trim())" (click)="checkout()">{{busy()?'Criando pedido…':demo?'Iniciar pagamento simulado':'Pagar com Mercado Pago'}} →</button>
   @if(demo){<p class="fine">Demonstração: o pagamento não é cobrado.</p>}</section>
-  <aside class="panel side-card"><p class="eyebrow">RESUMO</p><h3>{{p.name}}</h3><p>{{p.durationLabel}}</p><div class="summary-price"><span>Total</span><strong>{{p.priceCents/100 | currency:p.currency:'symbol':'1.2-2'}}</strong></div><p class="fine">{{p.billing==='month'?'Valor por mês.':'Pagamento único conforme plano.'}} A licença só é liberada após confirmação pelo servidor.</p></aside>
+  <aside class="panel side-card"><p class="eyebrow">RESUMO</p><h3>{{p.name}}</h3><p>{{p.durationLabel}}</p><div class="summary-price"><span>Total</span><strong>{{p.priceCents===null?'Sob consulta':(p.priceCents/100 | currency:p.currency:'symbol':'1.2-2')}}</strong></div><p class="fine">{{p.billing==='month'?'Valor por mês.':'Pagamento único conforme plano.'}} A licença só é liberada após confirmação pelo servidor.</p></aside>
 </div>}@else{<p role="alert" class="notice error">{{error()||'Plano não encontrado.'}}</p><a routerLink="/" class="btn secondary">Voltar ao catálogo</a>}
 `})
 export class CheckoutComponent {
@@ -27,7 +27,7 @@ export class CheckoutComponent {
   constructor(){void this.load();}
   async load():Promise<void>{try{const data=await this.api.catalog();this.catalog.set(data);this.plan.set(data.plans.find(p=>p.id===this.route.snapshot.paramMap.get('planId'))??null);}catch(e){this.error.set(formatError(e));}finally{this.loading.set(false);}}
   async checkout():Promise<void>{
-    const plan=this.plan(),catalog=this.catalog();if(!plan||!catalog||this.busy())return;
+    const plan=this.plan(),catalog=this.catalog();if(!plan||!catalog||plan.priceCents===null||this.busy())return;
     this.busy.set(true);this.error.set('');
     try{const response=await this.api.checkout({productId:catalog.productId,planId:plan.id,...(plan.id==='commercial'?{projectName:this.projectName.trim()}: {})});
       if(this.demo){const target=safeInternalPath(response.checkoutUrl,'/');if(!target.startsWith('/checkout/simulacao/'))throw new Error('Destino de simulação inválido.');await this.router.navigateByUrl(target);}

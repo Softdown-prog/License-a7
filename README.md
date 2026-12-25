@@ -6,17 +6,21 @@ Portal de licenciamento da suíte Softdown de ferramentas para desenvolvimento d
 
 A interface pública é um catálogo roxo e branco, sem preço fixo, checkout ou pagamento online. Todas as modalidades são negociadas diretamente; o contato oficial é softloady@gmail.com. A configuração `presentationOnly: true` oculta as rotas de conta e avaliação até definição do back-end; as páginas já implementadas permanecem disponíveis no código para ativação futura. Não há rota pública de pagamento mesmo ao habilitar a área de cliente. Os modelos, testes do mock e o contrato de pagamentos anteriores são apenas referências para uma fase futura, não uma oferta ativa.
 
+## Páginas institucionais
+
+Rotas públicas: `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
+
 ## O que está incluído no código
 
-- Catálogo da suíte (Asset Forge 2D, Dataset Forge, CH Blender e SoftVideo) com três faixas, preços e limites vindos do mesmo contrato da API.
+- Catálogo da suíte (Asset Forge 2D, Dataset Forge, CH Blender e SoftVideo) com três modalidades, valores e limites indefinidos até negociação.
 - Cadastro e login; área protegida por guard de autenticação.
-- Checkout: criação de pedido na API e redirecionamento para um domínio Mercado Pago autorizado; tela de retorno consulta o estado do pedido no servidor.
+- Checkout (código reservado para futura decisão, sem rota pública): criação de pedido na API e redirecionamento para um domínio Mercado Pago autorizado; tela de retorno consulta o estado do pedido no servidor.
 - Área do cliente: licenças, chave, instalações usadas/permitidas, status, datas e histórico de solicitações de download.
 - Download: botão que pede à API um link assinado, valida o domínio e a validade e encaminha ao navegador. Nenhum link de arquivos reais fica no catálogo, configuração ou armazenamento local.
 - Avaliação de 30 dias: termos versionados, aceite explícito, identificação do projeto e criação pela API.
-- Modo demonstração: simula todas as telas, pagamento, licença, avaliação e download de um pequeno arquivo de texto fictício. Nada é cobrado e os produtos reais não são distribuídos.
+- Modo demonstração: simula telas de conta, licença, avaliação e download; novos pedidos estão bloqueados enquanto não houver preço. O download de teste é apenas um arquivo de texto fictício. Nada é cobrado e os produtos reais não são distribuídos.
 
-**Os valores de R$ 99,00, R$ 499,00 e R$ 149,90/mês, instalações e termos em modo mock são apenas exemplos de interface, não preços ou condições comerciais aprovados.** Substitua pelos valores e pelos termos aprovados no servidor antes de operar comercialmente. A simples publicação deste front-end não concede licença sobre as ferramentas do pacote.
+**Ainda não há valores, limites de instalações ou termos comerciais definidos.** Esses dados devem ser definidos e aprovados antes de operar comercialmente. A simples publicação deste front-end não concede licença sobre as ferramentas do pacote.
 
 ## Requisitos
 
@@ -81,7 +85,7 @@ npm test
 npm run check
 ```
 
-Os oito testes incluídos utilizam o runner nativo do Node 24 e exercitam o backend mock e validação de URLs, sem instalação adicional. npm run check executa testes e dois builds. Após uma instalação bem-sucedida, confirme package-lock.json e faça commit dele para builds reprodutíveis; a versão inicial não possui lockfile porque o registro npm retornou HTTP 403 no ambiente em que foi gerada. Os oito testes passaram. O build Angular e a validação visual pelo navegador ainda precisam ser executados em ambiente com acesso ao npm. Nenhuma API NestJS, cobrança Mercado Pago ou download de R2 real foi acionado; nenhum deploy foi feito.
+Os nove testes incluídos utilizam o runner nativo do Node 24 e exercitam o backend mock e validação de URLs, sem instalação adicional. npm run check executa testes e dois builds. Após uma instalação bem-sucedida, confirme package-lock.json e faça commit dele para builds reprodutíveis; a versão inicial não possui lockfile porque o registro npm retornou HTTP 403 no ambiente em que foi gerada. Os nove testes passaram nesta revisão, incluindo o bloqueio de pedidos sem preço e a configuração de apresentação sem checkout. O build Angular e a validação visual pelo navegador ainda precisam ser executados em ambiente com acesso ao npm. Nenhuma API NestJS, cobrança Mercado Pago ou download de R2 real foi acionado; nenhum deploy foi feito.
 
 ## Organização
 

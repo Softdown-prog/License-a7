@@ -18,3 +18,5 @@
 
 /* Identidade Softdown: superfícies brancas, roxo e contraste legível. */
 .hero-copy h1 em{color:var(--accent)}.price.consult{font-size:1.75rem;white-space:normal}.contact-panel{border-color:#d9c7ef;background:linear-gradient(120deg,#fff,#f4eaff);margin-top:24px}.contact-mail{overflow-wrap:anywhere;color:var(--accent);font-weight:700}.footer-links a{color:var(--muted)}.footer-links a:hover{color:var(--accent)}.nav .contact-nav{color:var(--accent)}
+
+.institutional-intro{max-width:850px}.institutional-body{max-width:900px;margin:0 0 20px}.institutional-sections{display:grid;gap:15px}.institutional-sections h2,.contact-panel h2{font-size:1.45rem}.institutional-sections p,.faq-item p,.contact-panel p{color:var(--muted);margin:0 0 12px}.faq-item{margin:0 0 12px}.faq-item summary{cursor:pointer;font-weight:700;color:var(--text);font-size:1.05rem}.faq-item[open] summary{margin-bottom:12px;color:var(--accent)}.faq-item p{padding:0 1rem}.contact-panel .contact-mail{font-size:1.15rem}.institutional-body .actions{margin-top:18px}@media(max-width:1000px){.nav nav{gap:14px}.nav nav a{font-size:.82rem}}

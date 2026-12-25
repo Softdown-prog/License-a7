@@ -32,10 +32,10 @@ Catalog:
   "name": "A7 — Softdown Game Development Suite",
   "description": "Pacote de desenvolvimento de jogos",
   "tools": [{"id":"asset-forge","name":"Asset Forge 2D","category":"Arte procedural","description":"Descrição aprovada"}],
-  "plans": [{"id":"personal","name":"Pessoal","description":"Descrição aprovada","priceCents":9900,"currency":"BRL","billing":"once","installations":1,"durationLabel":"Conforme contrato","features":["1 instalação"]}]
+  "plans": [{"id":"personal","name":"Pessoal","description":"Descrição aprovada","priceCents":null,"currency":"BRL","billing":"once","installations":null,"durationLabel":"Sob consulta","features":["Condições a combinar"]}]
 }
 ```
-PlanId: personal | commercial | subscription. billing: once | month. Os valores e condições exemplificados não são ofertas reais.
+PlanId: personal | commercial | subscription. billing: once | month. Preço e quantidade de instalações são nulos enquanto não definidos. As condições serão negociadas; a API deve rejeitar criação de pedido quando não houver preço aprovado.
 
 Session:
 ```json

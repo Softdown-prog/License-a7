@@ -4,8 +4,8 @@ export type LicenseStatus = 'active' | 'expired' | 'revoked' | 'pending';
 export interface ToolProduct { id: string; name: string; category: string; description: string; }
 export interface Plan {
   id: PlanId; name: string; description: string;
-  priceCents: number; currency: 'BRL'; billing: 'once' | 'month';
-  installations: number; durationLabel: string; features: string[];
+  priceCents: number | null; currency: 'BRL'; billing: 'once' | 'month';
+  installations: number | null; durationLabel: string; features: string[];
 }
 export interface Catalog { productId: string; name: string; description: string; tools: ToolProduct[]; plans: Plan[]; }
 export interface Customer { id: string; name: string; email: string; }

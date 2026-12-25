@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {MockBackend} from '../src/app/core/mock-backend.ts';
 import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
 
@@ -9,10 +10,10 @@ function setup(){
   return {backend,storage,advance:ms=>now+=ms};
 }
 const req={name:'Pessoa Teste',email:'teste@example.invalid',password:'demo-only-123'};
-test('catálogo tem quatro ferramentas, três planos e preços em centavos',()=>{
+test('catálogo tem quatro ferramentas, três planos e condições comerciais indefinidas',()=>{
   const {backend:b}=setup(),c=b.catalog();assert.equal(c.tools.length,4);assert.equal(c.plans.length,3);
-  assert.ok(c.plans.every(p=>Number.isInteger(p.priceCents)&&p.priceCents>0));
-  c.plans[0].priceCents=0;assert.ok(b.catalog().plans[0].priceCents>0);
+  assert.ok(c.plans.every(p=>p.priceCents===null && p.installations===null));
+  c.plans[0].priceCents=0;assert.equal(b.catalog().plans[0].priceCents,null);
 });
 test('cadastro e login de demonstração, sem armazenamento de senhas',()=>{
   const {backend:b,storage}=setup();const session=b.register(req);assert.equal(b.session().customer.id,session.customer.id);
@@ -20,20 +21,15 @@ test('cadastro e login de demonstração, sem armazenamento de senhas',()=>{
   assert.throws(()=>b.register(req));b.logout();assert.equal(b.session(),null);assert.throws(()=>b.licenses());
   b.login({email:req.email,password:req.password});assert.equal(b.session().customer.email,req.email);
 });
-test('checkout não libera licença antes da aprovação; confirmação é idempotente',()=>{
+test('checkout bloqueado enquanto os preços não forem definidos',()=>{
   const {backend:b}=setup();b.register(req);
-  assert.throws(()=>b.checkout({productId:'a7-suite',planId:'commercial'}));
-  const order=b.checkout({productId:'a7-suite',planId:'commercial',projectName:'Meu jogo'});
-  assert.equal(b.licenses().length,0);assert.match(order.checkoutUrl,/^\/checkout\/simulacao\//);
-  assert.equal(b.order(order.orderId).status,'pending');
-  b.settleDemoOrder(order.orderId,true);b.settleDemoOrder(order.orderId,true);
-  assert.equal(b.licenses().length,1);assert.equal(b.order(order.orderId).status,'approved');
+  for(const planId of ['personal','commercial','subscription'])assert.throws(()=>b.checkout({productId:'a7-suite',planId,projectName:'Meu jogo'}),/Preços ainda não definidos/);
+  assert.equal(b.licenses().length,0);
 });
-test('cancelamento não cria licença; contas não acessam pedidos de outras contas',()=>{
-  const {backend:b}=setup();b.register(req);
-  const order=b.checkout({productId:'a7-suite',planId:'personal'});b.settleDemoOrder(order.orderId,false);
-  assert.equal(b.licenses().length,0);b.logout();b.register({...req,email:'outra@example.invalid'});
-  assert.throws(()=>b.order(order.orderId));assert.throws(()=>b.settleDemoOrder(order.orderId,true));
+test('pedidos inexistentes ficam indisponíveis e conta isolada não acessa licença alheia',()=>{
+  const {backend:b}=setup();b.login({email:'demo@softdown.test',password:'demo-2026'});
+  const licenseId=b.licenses()[0].id;b.logout();b.register(req);
+  assert.throws(()=>b.order('inexistente'));assert.throws(()=>b.downloadLink(licenseId));
 });
 test('avaliação exige aceite e versão vigente, é única e expira em 30 dias',()=>{
   const {backend:b,advance}=setup();b.register(req);
@@ -62,4 +58,15 @@ test('redirecionamento interno e acesso local à licença',()=>{
   const l={status:'active',startsAt:'2026-01-01',expiresAt:null};
   assert.equal(hasDownloadAccess(l,Date.parse('2026-02-01')),true);
   assert.equal(hasDownloadAccess({...l,status:'revoked'},Date.parse('2026-02-01')),false);
+});
+
+test('apresentação pública sem checkout e com páginas institucionais',()=>{
+  const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+  const routes=read('../src/app/app.routes.ts');
+  assert.doesNotMatch(routes,/path:'checkout/);
+  for(const path of ['sobre','licenciamento','faq','contato','privacidade'])assert.ok(routes.includes("path:'"+path+"'"));
+  const env=read('../src/environments/environment.ts'),prod=read('../src/environments/environment.production.ts');
+  assert.match(env,/presentationOnly: true/);assert.match(prod,/presentationOnly: true/);
+  assert.match(env,/softloady@gmail\.com/);assert.match(prod,/softloady@gmail\.com/);
+  const catalog=read('../src/app/pages/catalog.component.ts');assert.match(catalog,/Sob consulta/);assert.doesNotMatch(catalog,/priceCents|\['\/checkout'/);
 });
