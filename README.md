@@ -97,3 +97,7 @@ public/          favicon e cabeçalhos Cloudflare
 tests/           testes do contrato mock e destinos
 API.md           contrato da futura API REST NestJS
 ```
+
+## Acervo de demonstrações
+
+A pasta [`demonstracoes/`](demonstracoes/) organiza vídeos, pranchas e exemplos técnicos de capacidades da suíte. O acervo é separado dos arquivos públicos do build; materiais aprovados podem ser integrados posteriormente ao catálogo.
