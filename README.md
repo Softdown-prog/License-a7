@@ -100,6 +100,6 @@ API.md           contrato da futura API REST NestJS
 
 ## Acervo de demonstrações
 
-A pasta [`demonstracoes/`](demonstracoes/) organiza vídeos, pranchas e exemplos técnicos de capacidades da suíte. O acervo de documentação é separado dos arquivos públicos do build. A primeira coleção aprovada (caranguejo estilizado) está em `public/demonstracoes/caranguejo/` e aparece na rota `/demonstracoes`, com dois vídeos e duas imagens; hashes e informações técnicas em [demonstracoes/caranguejo.md](demonstracoes/caranguejo.md). Somente mídia de apresentação é publicada, não os pacotes licenciados.
+A pasta [`demonstracoes/`](demonstracoes/) organiza vídeos, pranchas e exemplos técnicos de capacidades da suíte. O acervo de documentação é separado dos arquivos públicos do build. A primeira coleção aprovada (caranguejo estilizado) está em `public/demonstracoes/caranguejo/` e aparece na rota `/demonstracoes`, com três vídeos e três imagens (incluindo o estudo em aproximação de 26/12/2026); hashes e informações técnicas em [demonstracoes/caranguejo.md](demonstracoes/caranguejo.md). Somente mídia de apresentação é publicada, não os pacotes licenciados.
 
 Coleção de mundos 3D: três vídeos próprios (30 s, 30 s e 13 s), três quadros de prévia e duas maquetes, em `public/demonstracoes/mundos-3d/`. Veja [registro técnico](demonstracoes/mundos-3d.md) e [manifesto de integridade](demonstracoes/mundos-3d.json).
