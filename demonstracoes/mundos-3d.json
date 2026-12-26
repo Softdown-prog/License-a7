@@ -1,0 +1,69 @@
+[
+  {
+    "name": "city-horizon.jpg",
+    "sha256": "54162037a31602ccfdf83a33b98df5816c9f3b1fcf0e3de8dfcb9e38984d98f2",
+    "bytes": 46065,
+    "source_sha256": "58f62cd72cec1531f9b4537242f58603ff01eab2112373fda9e4fd74b304c133",
+    "width": 720,
+    "height": 406
+  },
+  {
+    "name": "city-horizon.mp4",
+    "sha256": "04ed684bc3e091019bcc6beb2d6da8144a018f7f9dc50f9054b50519e7279f2a",
+    "bytes": 738055,
+    "source_sha256": "58f62cd72cec1531f9b4537242f58603ff01eab2112373fda9e4fd74b304c133",
+    "duration": 13.0,
+    "width": 720,
+    "height": 406
+  },
+  {
+    "name": "mundo-procedural.jpg",
+    "sha256": "b77e1ad2164a4998d054e1967f4b91e8fad85569811c68565fb0e9be6df3e780",
+    "bytes": 29326,
+    "source_sha256": "7e2feb84ade5ba3868ce5c55ae11bb603b9d89c65d53008699a9d890e3848603",
+    "width": 640,
+    "height": 360
+  },
+  {
+    "name": "mundo-procedural.mp4",
+    "sha256": "3a925efa735edc5d2397ab6b89315d346e5ca0ce34b1c725e28de9fd819abd0d",
+    "bytes": 800687,
+    "source_sha256": "7e2feb84ade5ba3868ce5c55ae11bb603b9d89c65d53008699a9d890e3848603",
+    "duration": 30.0,
+    "width": 640,
+    "height": 360
+  },
+  {
+    "name": "mundo-refinado.jpg",
+    "sha256": "817c0316bc9a528c30c2fc97514b9ce85f6c4aebe45cfe4963bc974a9081b5a1",
+    "bytes": 33184,
+    "source_sha256": "3882712f73ffa467c1e18543a4344e654783d844c62713ad9834f84bba4d7775",
+    "width": 720,
+    "height": 406
+  },
+  {
+    "name": "mundo-refinado.mp4",
+    "sha256": "b8c08140a70474a6ae631fbbf7d4f7b8a44e861de9a46b83fcf66b750995c16d",
+    "bytes": 853986,
+    "source_sha256": "3882712f73ffa467c1e18543a4344e654783d844c62713ad9834f84bba4d7775",
+    "duration": 30.0,
+    "width": 720,
+    "height": 406
+  },
+  {
+    "name": "parque-costeiro.jpg",
+    "sha256": "5a5234bcd2c61455db10bfdf1af308eb54d061092eb966085b9afaafc1be72d3",
+    "bytes": 106955,
+    "source_sha256": "859dfa3ee7474556310649818369391751309b0b9f5df690cd8b87e614d3b0d4",
+    "width": 1280,
+    "height": 720
+  },
+  {
+    "name": "parque-detalhado.jpg",
+    "sha256": "73a96c47ffeb4e0aa693d3761b51d851f5b39978d586f0871ddbf17c9305f520",
+    "bytes": 127706,
+    "source_sha256": "1c49b15acf7a86f866dc4a3830382ef44701c68ebc77f7063a7062ce470f5b40",
+    "width": 1280,
+    "height": 720
+  }
+]

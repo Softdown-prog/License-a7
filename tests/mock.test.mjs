@@ -92,3 +92,17 @@ test('demonstrações públicas: quatro mídias originais com hashes conferidos'
  for(const [filename,sha] of items){const data=readFileSync(new URL('../public/demonstracoes/caranguejo/'+filename,import.meta.url));assert.equal(createHash('sha256').update(data).digest('hex'),sha);assert.ok(page.includes('/demonstracoes/caranguejo/'+filename));}
  assert.match(page,/preload="metadata"/);assert.doesNotMatch(page,/autoplay|download=/);
 });
+
+test('mundos 3D: mídias próprias e integridade do manifesto',()=>{
+ const items=JSON.parse(readFileSync(new URL('../demonstracoes/mundos-3d.json',import.meta.url),'utf8'));
+ const page=readFileSync(new URL('../src/app/pages/demonstrations.component.ts',import.meta.url),'utf8');
+ assert.equal(items.length,8);
+ assert.deepEqual(items.filter(x=>x.name.endsWith('.mp4')).map(x=>x.duration).sort((a,b)=>a-b),[13,30,30]);
+ for(const x of items){
+  assert.match(x.name,/^[a-z0-9-]+\.(mp4|jpg)$/);
+  const data=readFileSync(new URL('../public/demonstracoes/mundos-3d/'+x.name,import.meta.url));
+  assert.equal(data.length,x.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),x.sha256);
+  assert.ok(page.includes('/demonstracoes/mundos-3d/'+x.name));
+ }
+ assert.doesNotMatch(page,/voyager|openai|comparacao|autoplay/i);
+});

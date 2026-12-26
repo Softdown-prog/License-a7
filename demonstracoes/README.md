@@ -21,3 +21,7 @@ A pasta fica fora de `public/`: incluir um material aqui não o adiciona automat
 ## Primeira demonstração visual — 25/12/2026
 
 [Caranguejo estilizado](caranguejo.md): duas imagens e dois vídeos fornecidos pelo responsável da Softdown, preservados em `public/demonstracoes/caranguejo/` para exibição na rota pública `/demonstracoes`. Apenas material de apresentação, não binários licenciados nem código-fonte do A7 offline.
+
+## Mundos procedurais e maquetes — 25/12/2026
+
+[Registro técnico](mundos-3d.md) e [manifesto de integridade](mundos-3d.json). Três vídeos e cinco imagens de apresentação próprios da Softdown, com versões leves para a web.
