@@ -8,7 +8,7 @@ A interface pública apresenta uma plataforma única e usa o catálogo local mes
 
 ## Páginas institucionais
 
-Rotas públicas: `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
+Rotas públicas: `/demonstracoes`, `/sobre`, `/licenciamento`, `/faq`, `/contato` e `/privacidade`. Textos institucionais informativos, sem promessa de termos ou preços definidos. O aviso de privacidade e cookies é informativo e não modal, com link à página de privacidade. Fechá-lo salva apenas uma preferência local, sem consentimento fictício para rastreamento. O texto de privacidade descreve apenas a fase de apresentação; contratos e política definitiva devem ser revisados antes da abertura comercial.
 
 ## O que está incluído no código
 
@@ -100,4 +100,4 @@ API.md           contrato da futura API REST NestJS
 
 ## Acervo de demonstrações
 
-A pasta [`demonstracoes/`](demonstracoes/) organiza vídeos, pranchas e exemplos técnicos de capacidades da suíte. O acervo é separado dos arquivos públicos do build; materiais aprovados podem ser integrados posteriormente ao catálogo.
+A pasta [`demonstracoes/`](demonstracoes/) organiza vídeos, pranchas e exemplos técnicos de capacidades da suíte. O acervo de documentação é separado dos arquivos públicos do build. A primeira coleção aprovada (caranguejo estilizado) está em `public/demonstracoes/caranguejo/` e aparece na rota `/demonstracoes`, com dois vídeos e duas imagens; hashes e informações técnicas em [demonstracoes/caranguejo.md](demonstracoes/caranguejo.md). Somente mídia de apresentação é publicada, não os pacotes licenciados.

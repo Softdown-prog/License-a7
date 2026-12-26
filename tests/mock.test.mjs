@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {NOTICE_KEY, noticeDismissed, rememberNotice} from '../src/app/core/notice-preference.ts';
 import {MockBackend, presentationCatalog} from '../src/app/core/mock-backend.ts';
 import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
@@ -65,7 +66,7 @@ test('apresentação pública sem checkout e com páginas institucionais',()=>{
   const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
   const routes=read('../src/app/app.routes.ts');
   assert.doesNotMatch(routes,/path:'checkout/);
-  for(const path of ['sobre','licenciamento','faq','contato','privacidade'])assert.ok(routes.includes("path:'"+path+"'"));
+  for(const path of ['demonstracoes','sobre','licenciamento','faq','contato','privacidade'])assert.ok(routes.includes("path:'"+path+"'"));
   const env=read('../src/environments/environment.ts'),prod=read('../src/environments/environment.production.ts');
   assert.match(env,/presentationOnly: true/);assert.match(prod,/presentationOnly: true/);
   assert.match(env,/softloady@gmail\.com/);assert.match(prod,/softloady@gmail\.com/);
@@ -82,4 +83,12 @@ test('aviso de privacidade guarda somente preferência de fechamento e tolera ar
  assert.equal(noticeDismissed(null),false);assert.doesNotThrow(()=>rememberNotice(null));
  const app=readFileSync(new URL('../src/app/app.component.ts',import.meta.url),'utf8');
  assert.match(app,/<sd-cookie-notice\s*\/>/);
+});
+
+
+test('demonstrações públicas: quatro mídias originais com hashes conferidos',()=>{
+ const items=[["cena-3d-caranguejo.png","39cd84cbe5b4954fcae55d853e033a699f418789dbe0bb6e707ce3939780429f"],["cena-3d-caranguejo.mp4","09546483d6321c8ba9cb93ecd40637bc4036ddbbaa7f475563ba1a407ad4e258"],["prancha-caranguejo.png","c555f4e290158d3553719d1d8bb853f282eab9a959349d1d8389cf866d1fa7c1"],["personagem-multiangulo.mp4","8e2408773bec635b2e746bbee3d05f45027c245d6f927f4a894922a6b101d6b6"]];
+ const page=readFileSync(new URL('../src/app/pages/demonstrations.component.ts',import.meta.url),'utf8');
+ for(const [filename,sha] of items){const data=readFileSync(new URL('../public/demonstracoes/caranguejo/'+filename,import.meta.url));assert.equal(createHash('sha256').update(data).digest('hex'),sha);assert.ok(page.includes('/demonstracoes/caranguejo/'+filename));}
+ assert.match(page,/preload="metadata"/);assert.doesNotMatch(page,/autoplay|download=/);
 });

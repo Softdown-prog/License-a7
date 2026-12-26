@@ -1,15 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { PortalApi } from '../core/portal-api.service';
 import type { Catalog } from '../core/models';
 import { formatError } from '../core/security';
 
-@Component({standalone:true,imports:[],template:`
+@Component({standalone:true,imports:[RouterLink],template:`
 <section class="hero">
   <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> SOFTDOWN / DEVELOPER TOOLS</p>
   <h1>A7: da criação<br><em>ao jogo.</em></h1>
   <p>Uma plataforma integrada de desenvolvimento de jogos, da criação procedural de assets à construção de mundos, automação e integração com engines 3D em tempo real.</p>
-  <div class="actions"><a href="#planos" class="btn primary" (click)="goPlans($event)">Explorar licenças <span aria-hidden="true">↗</span></a><a [href]="contact()" class="btn secondary">Informações comerciais</a></div>
+  <div class="actions"><a href="#planos" class="btn primary" (click)="goPlans($event)">Explorar licenças <span aria-hidden="true">↗</span></a><a routerLink="/demonstracoes" class="btn secondary">Ver demonstrações</a><a [href]="contact()" class="btn secondary">Informações comerciais</a></div>
   <p class="meta">Uma plataforma · Licenciamento sob consulta · Negociação direta</p></div>
   <div class="hero-visual" aria-hidden="true"><div class="visual-top"><span>SOFTDOWN / A7 INTEGRADO</span><span class="status-dot"></span></div><div class="visual-grid"><div class="scene scene-1"><span>2D</span><div class="isometric"></div><small>ASSETS</small></div><div class="scene scene-2"><span>3D</span><div class="sphere"></div><small>UNITY · UNREAL</small></div><div class="scene scene-3"><span>IA / DATA</span><div class="dataset-grid"></div><small>AUTOMAÇÃO</small></div><div class="scene scene-4"><span>VIDEO</span><div class="timeline-graphic"><i></i><i></i><i></i></div><small>RENDER</small></div></div><div class="visual-footer"><span>2D → 3D</span><span>UM FLUXO INTEGRADO</span></div></div>
 </section>

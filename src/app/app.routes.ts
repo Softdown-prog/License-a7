@@ -9,6 +9,7 @@ const clientRoutes:Routes=[
 ];
 export const routes: Routes=[
   {path:'',title:'Catálogo | Softdown',loadComponent:()=>import('./pages/catalog.component').then(m=>m.CatalogComponent)},
+  {path:'demonstracoes',title:'Demonstrações | Softdown',loadComponent:()=>import('./pages/demonstrations.component').then(m=>m.DemonstrationsComponent)},
   {path:'sobre',title:'Sobre a Softdown | Softdown',data:{page:'sobre'},loadComponent:()=>import('./pages/institutional.component').then(m=>m.InstitutionalComponent)},
   {path:'licenciamento',title:'Licenciamento | Softdown',data:{page:'licenciamento'},loadComponent:()=>import('./pages/institutional.component').then(m=>m.InstitutionalComponent)},
   {path:'faq',title:'Perguntas frequentes | Softdown',data:{page:'faq'},loadComponent:()=>import('./pages/institutional.component').then(m=>m.InstitutionalComponent)},

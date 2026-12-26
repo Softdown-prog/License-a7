@@ -17,3 +17,7 @@ Acervo de materiais de apresentação das capacidades do A7 integrado da Softdow
 - Limites da demonstração e dependências necessárias.
 
 A pasta fica fora de `public/`: incluir um material aqui não o adiciona automaticamente ao catálogo compilado. Este repositório é público; não inserir chaves, credenciais, conversas privadas, componentes ainda reservados nem arquivos cuja publicação não esteja autorizada. Vídeos e outros arquivos grandes devem preferencialmente usar hospedagem apropriada; registre o link e a identificação do material.
+
+## Primeira demonstração visual — 25/12/2026
+
+[Caranguejo estilizado](caranguejo.md): duas imagens e dois vídeos fornecidos pelo responsável da Softdown, preservados em `public/demonstracoes/caranguejo/` para exibição na rota pública `/demonstracoes`. Apenas material de apresentação, não binários licenciados nem código-fonte do A7 offline.
