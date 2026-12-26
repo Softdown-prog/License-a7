@@ -96,13 +96,15 @@ test('demonstrações públicas: seis mídias originais com hashes conferidos',(
 test('mundos 3D: mídias próprias e integridade do manifesto',()=>{
  const items=JSON.parse(readFileSync(new URL('../demonstracoes/mundos-3d.json',import.meta.url),'utf8'));
  const page=readFileSync(new URL('../src/app/pages/demonstrations.component.ts',import.meta.url),'utf8');
- assert.equal(items.length,8);
- assert.deepEqual(items.filter(x=>x.name.endsWith('.mp4')).map(x=>x.duration).sort((a,b)=>a-b),[13,30,30]);
+ assert.equal(items.length,10);
+ assert.deepEqual(items.filter(x=>x.name.endsWith('.mp4')).map(x=>x.duration).sort((a,b)=>a-b),[13,30,30,30]);
  for(const x of items){
   assert.match(x.name,/^[a-z0-9-]+\.(mp4|jpg)$/);
   const data=readFileSync(new URL('../public/demonstracoes/mundos-3d/'+x.name,import.meta.url));
   assert.equal(data.length,x.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),x.sha256);
   assert.ok(page.includes('/demonstracoes/mundos-3d/'+x.name));
  }
+ assert.match(page,/Ilhas Celestes/);
+ assert.match(page,/não teste de jogo interativo/);
  assert.doesNotMatch(page,/voyager|openai|comparacao|autoplay/i);
 });

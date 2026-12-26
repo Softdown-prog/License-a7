@@ -17,6 +17,23 @@
     "height": 406
   },
   {
+    "name": "ilhas-celestes.jpg",
+    "sha256": "52f564f5fa16d2d265de051a1e1ed6929b4e345d770ff0fcfdfc70f2ecbcdf55",
+    "bytes": 33823,
+    "source_sha256": "5c44a246978f870443acbd93c88153b0887014133e25f3f2c6b63bc977732e48",
+    "width": 720,
+    "height": 406
+  },
+  {
+    "name": "ilhas-celestes.mp4",
+    "sha256": "082c30f21a70250f5778a3931cf8e719c022204fc3238cb81c14effc220e2403",
+    "bytes": 1482674,
+    "source_sha256": "5c44a246978f870443acbd93c88153b0887014133e25f3f2c6b63bc977732e48",
+    "duration": 30.0,
+    "width": 720,
+    "height": 406
+  },
+  {
     "name": "mundo-procedural.jpg",
     "sha256": "b77e1ad2164a4998d054e1967f4b91e8fad85569811c68565fb0e9be6df3e780",
     "bytes": 29326,

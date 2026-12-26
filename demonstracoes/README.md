@@ -24,6 +24,8 @@ A pasta fica fora de `public/`: incluir um material aqui não o adiciona automat
 
 ## Mundos procedurais e maquetes — 25/12/2026
 
-[Registro técnico](mundos-3d.md) e [manifesto de integridade](mundos-3d.json). Três vídeos e cinco imagens de apresentação próprios da Softdown, com versões leves para a web.
+[Registro técnico](mundos-3d.md) e [manifesto de integridade](mundos-3d.json). Quatro vídeos e seis imagens de apresentação próprios da Softdown, com versões leves para a web.
 
 Em 26/12/2026, dois originais adicionais da mesma coleção foram incluídos: vídeo de câmera próxima e quadro de perspectiva próxima.
+
+Em 26/12/2026, a cena de plataforma Ilhas Celestes foi incluída com vídeo de 30 segundos e capa, derivados do material aprovado.
