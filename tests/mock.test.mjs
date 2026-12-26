@@ -12,8 +12,8 @@ function setup(){
   return {backend,storage,advance:ms=>now+=ms};
 }
 const req={name:'Pessoa Teste',email:'teste@example.invalid',password:'demo-only-123'};
-test('catálogo apresenta um produto integrado, oito capacidades, três planos e condições indefinidas',()=>{
-  const {backend:b}=setup(),c=b.catalog();assert.equal(c.productId,'a7-suite');assert.match(c.name,/Plataforma integrada/);assert.equal(c.tools.length,8);assert.equal(new Set(c.tools.map(t=>t.id)).size,8);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/CH Unity e CH Unreal/);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/em desenvolvimento/);assert.equal(c.plans.length,3);
+test('catálogo apresenta um produto integrado, nove capacidades, três planos e condições indefinidas',()=>{
+  const {backend:b}=setup(),c=b.catalog();assert.equal(c.productId,'a7-suite');assert.match(c.name,/Plataforma integrada/);assert.equal(c.tools.length,9);assert.equal(new Set(c.tools.map(t=>t.id)).size,9);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/CH Unity e CH Unreal/);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/em desenvolvimento/);assert.match(c.tools.find(t=>t.id==='sdl-game-engine').description,/C\+\+20.*SDL3/);assert.match(c.tools.find(t=>t.id==='sdl-game-engine').description,/City Horizon.*Terranium/);assert.equal(c.plans.length,3);
   assert.ok(c.plans.every(p=>p.priceCents===null && p.installations===null));
   c.plans[0].priceCents=0;assert.equal(b.catalog().plans[0].priceCents,null);
 });

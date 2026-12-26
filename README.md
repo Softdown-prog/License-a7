@@ -12,7 +12,7 @@ Rotas públicas: `/demonstracoes`, `/sobre`, `/licenciamento`, `/faq`, `/contato
 
 ## O que está incluído no código
 
-- Catálogo de um único produto (`a7-suite`), organizado por capacidades: criação procedural e assets, personagens e pipeline 3D, construção de mundos, conexões CH Unity e CH Unreal em evolução, datasets, automação, produção audiovisual e infraestrutura. Três modalidades comerciais, com valores e limites indefinidos até negociação. O catálogo descreve capacidades; não distribui o código das ferramentas.
+- Catálogo de um único produto (`a7-suite`), organizado por capacidades: criação procedural e assets, personagens e pipeline 3D, construção de mundos, conexões CH Unity e CH Unreal em evolução, datasets, automação, produção audiovisual, motor nativo SDL3/C++20 e infraestrutura. Três modalidades comerciais, com valores e limites indefinidos até negociação. O catálogo descreve capacidades; não distribui o código das ferramentas. O motor SDL3/C++20 é uma implementação própria sobre a biblioteca SDL3; City Horizon e a fase nativa de Terranium são referências históricas de uso, não jogos completos licenciados neste catálogo.
 - Cadastro e login; área protegida por guard de autenticação.
 - Checkout (código reservado para futura decisão, sem rota pública): criação de pedido na API e redirecionamento para um domínio Mercado Pago autorizado; tela de retorno consulta o estado do pedido no servidor.
 - Área do cliente: licenças, chave, instalações usadas/permitidas, status, datas e histórico de solicitações de download.

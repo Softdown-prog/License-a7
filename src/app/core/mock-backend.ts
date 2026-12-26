@@ -7,7 +7,7 @@ const KEY = 'softdown-license-demo-v1';
 const MS_DAY = 86_400_000;
 const product: Catalog = {
   productId: 'a7-suite', name: 'A7 — Plataforma integrada de desenvolvimento de jogos',
-  description: 'Um único ecossistema Softdown que reúne criação procedural, produção de assets, desenvolvimento de mundos, dados, automação, integração 3D e produção audiovisual. As capacidades e versões disponíveis são confirmadas na proposta.',
+  description: 'Um único ecossistema Softdown que reúne criação procedural, produção de assets, desenvolvimento de mundos, motor de jogos C++20, dados, automação, integração 3D e produção audiovisual. As capacidades e versões disponíveis são confirmadas na proposta.',
   tools: [
     {id:'asset-forge',name:'Criação procedural e assets',category:'01 / CRIAÇÃO 2D',description:'Asset Forge 2D, Visitor Forge e Volume Engine: composição de formas, materiais e receitas para produção de recursos visuais.'},
     {id:'ch-blender',name:'Personagens e pipeline 3D',category:'02 / MODELAGEM E RENDER',description:'CH Blender e Character Studio: organização de cenas, personagens, renderização e preparação de sprites.'},
@@ -16,7 +16,8 @@ const product: Catalog = {
     {id:'dataset-forge',name:'Dados e aprendizagem',category:'05 / DATASETS',description:'A7 Dataset Forge: preparação, geração parametrizada e validação de amostras para experimentos de aprendizagem e produção de assets.'},
     {id:'a7-operator',name:'Automação e execução',category:'06 / AGENTES E QA',description:'A7 Operator e Solaris Code: organização de tarefas, execução assistida, validação, diagnóstico e recuperação de processos.'},
     {id:'softvideo',name:'Produção audiovisual',category:'07 / VÍDEO E ÁUDIO',description:'SoftVideo: montagem de clipes, captura, renderização e apoio à apresentação dos resultados de desenvolvimento.'},
-    {id:'infrastructure',name:'Infraestrutura de desenvolvimento',category:'08 / FLUXO DE TRABALHO',description:'Recursos de painel, Data Library, utilitários técnicos e organização de processos para apoiar o fluxo integrado.'}
+    {id:'sdl-game-engine',name:'Motor de jogos SDL3 / C++20',category:'08 / MOTOR NATIVO',description:'Motor de jogos desenvolvido do zero pela Softdown em C++20 sobre a biblioteca SDL3, com código de renderização e sistemas reutilizáveis. Base utilizada no desenvolvimento de City Horizon e na fase nativa de Terranium.'},
+    {id:'infrastructure',name:'Infraestrutura de desenvolvimento',category:'09 / FLUXO DE TRABALHO',description:'Recursos de painel, Data Library, utilitários técnicos e organização de processos para apoiar o fluxo integrado.'}
   ],
   plans: [
     {id:'personal',name:'Pessoal',description:'Experimentos, estudo e projetos pessoais não comerciais.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Escopo, validade e instalações a combinar']},

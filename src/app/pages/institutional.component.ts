@@ -8,7 +8,8 @@ const pages:Record<string,InstitutionalPage>={
   sobre:{
     eyebrow:'INSTITUCIONAL',title:'Sobre a Softdown',introduction:'A Softdown desenvolve o A7, uma plataforma integrada de tecnologias para a criação e produção de jogos.',
     sections:[
-      {heading:'Nossa atuação',text:'O A7 reúne geração procedural de assets, personagens, construção de mundos, preparação de dados, automação, renderização e produção audiovisual em um único ecossistema. O objetivo é apoiar a produção de jogos 2D e 3D, respeitando a autonomia de cada projeto.'},
+      {heading:'Nossa atuação',text:'O A7 reúne geração procedural de assets, personagens, construção de mundos, preparação de dados, automação, renderização, motor de jogos em C++20 sobre SDL3 e produção audiovisual em um único ecossistema. O objetivo é apoiar a produção de jogos 2D e 3D, respeitando a autonomia de cada projeto.'},
+      {heading:'Motor nativo em C++20',text:'O ecossistema inclui o motor de jogos desenvolvido pela Softdown sobre a biblioteca SDL3, com base reutilizável para projetos em C++20. O histórico de desenvolvimento inclui City Horizon e a fase nativa do Terranium; versões e recursos de entrega são confirmados na proposta.'},
       {heading:'Integrações 3D em tempo real',text:'O fluxo integrado contempla CH Blender e a conexão em evolução do CH Unity e CH Unreal para produção em engines 3D. As versões e demonstrações disponíveis são confirmadas junto à Softdown.'},
       {heading:'Pesquisa e desenvolvimento',text:'O trabalho da Softdown é orientado à experimentação, documentação técnica e evolução contínua das ferramentas. A disponibilidade de cada recurso, versão e formato de entrega é informada na conversa de licenciamento.'},
       {heading:'Licenciamento',text:'Trabalhamos com modalidades que podem atender usos pessoais, projetos comerciais ou necessidades recorrentes. Cada proposta é analisada conforme o escopo e a finalidade apresentados pelo interessado.'}
@@ -33,6 +34,7 @@ const pages:Record<string,InstitutionalPage>={
 };
 const faqs:Section[]=[
   {heading:'O A7 é uma plataforma ou vários produtos?',text:'O A7 é uma plataforma integrada. O catálogo apresenta suas capacidades: geração procedural, personagens, mundos, dados, automação, produção audiovisual e integração 3D. A composição, disponibilidade e versões são confirmadas na proposta.'},
+  {heading:'O A7 tem motor de jogos próprio?',text:'Sim. O pacote contempla o motor nativo desenvolvido pela Softdown em C++20 sobre SDL3, além das integrações em evolução com engines externas. A composição e os requisitos são confirmados na proposta de licenciamento.'},
   {heading:'O A7 contempla Unity e Unreal?',text:'Sim, CH Unity e CH Unreal fazem parte do trabalho de integração 3D em tempo real. A disponibilidade e compatibilidade das integrações serão confirmadas na demonstração ou proposta.'},
   {heading:'Quanto custa uma licença?',text:'Os valores ainda não estão definidos publicamente. A Softdown recebe consultas para entender a modalidade, a finalidade e o escopo de cada projeto.'},
   {heading:'Posso comprar pelo site?',text:'Não nesta fase. O portal é de apresentação e contato; contratação e pagamento são combinados diretamente.'},
