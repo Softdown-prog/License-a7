@@ -6,13 +6,17 @@ export interface StorageLike { getItem(key: string): string | null; setItem(key:
 const KEY = 'softdown-license-demo-v1';
 const MS_DAY = 86_400_000;
 const product: Catalog = {
-  productId: 'a7-suite', name: 'A7 — Softdown Game Development Suite',
-  description: 'Um pacote integrado de ferramentas para criar assets, organizar pipelines 2D e 3D e produzir vídeos de jogos.',
+  productId: 'a7-suite', name: 'A7 — Plataforma integrada de desenvolvimento de jogos',
+  description: 'Um único ecossistema Softdown que reúne criação procedural, produção de assets, desenvolvimento de mundos, dados, automação, integração 3D e produção audiovisual. As capacidades e versões disponíveis são confirmadas na proposta.',
   tools: [
-    {id:'asset-forge',name:'Asset Forge 2D',category:'01 / ARTE PROCEDURAL',description:'Composição de formas, materiais e receitas para criação e organização de assets 2D.'},
-    {id:'dataset-forge',name:'Dataset Forge',category:'02 / DADOS E GEOMETRIA',description:'Geração parametrizada de amostras, relevo e materiais para pipelines de assets.'},
-    {id:'ch-blender',name:'CH Blender',category:'03 / PIPELINE 3D',description:'Organização de cenas, renderização e exportação de sprites para produção de jogos.'},
-    {id:'softvideo',name:'SoftVideo',category:'04 / VÍDEO',description:'Montagem de clipes, renderização de vídeo, áudio e recursos para demonstrações de jogos.'}
+    {id:'asset-forge',name:'Criação procedural e assets',category:'01 / CRIAÇÃO 2D',description:'Asset Forge 2D, Visitor Forge e Volume Engine: composição de formas, materiais e receitas para produção de recursos visuais.'},
+    {id:'ch-blender',name:'Personagens e pipeline 3D',category:'02 / MODELAGEM E RENDER',description:'CH Blender e Character Studio: organização de cenas, personagens, renderização e preparação de sprites.'},
+    {id:'world-building',name:'Construção de mundos',category:'03 / MAPAS E AMBIENTES',description:'Map Forge, Building Composer e ferramentas de terreno para compor ambientes e organizar recursos de jogos.'},
+    {id:'realtime-3d',name:'3D em tempo real',category:'04 / INTEGRAÇÕES EM ANDAMENTO',description:'CH Unity e CH Unreal: conexão do A7 às respectivas engines 3D, com integração e demonstrações em tempo real em desenvolvimento.'},
+    {id:'dataset-forge',name:'Dados e aprendizagem',category:'05 / DATASETS',description:'A7 Dataset Forge: preparação, geração parametrizada e validação de amostras para experimentos de aprendizagem e produção de assets.'},
+    {id:'a7-operator',name:'Automação e execução',category:'06 / AGENTES E QA',description:'A7 Operator e Solaris Code: organização de tarefas, execução assistida, validação, diagnóstico e recuperação de processos.'},
+    {id:'softvideo',name:'Produção audiovisual',category:'07 / VÍDEO E ÁUDIO',description:'SoftVideo: montagem de clipes, captura, renderização e apoio à apresentação dos resultados de desenvolvimento.'},
+    {id:'infrastructure',name:'Infraestrutura de desenvolvimento',category:'08 / FLUXO DE TRABALHO',description:'Recursos de painel, Data Library, utilitários técnicos e organização de processos para apoiar o fluxo integrado.'}
   ],
   plans: [
     {id:'personal',name:'Pessoal',description:'Experimentos, estudo e projetos pessoais não comerciais.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Escopo, validade e instalações a combinar']},
@@ -27,6 +31,7 @@ const terms: EvaluationTerms = {version:'demo-1',title:'Termos de avaliação �
   'Os termos definitivos, a elegibilidade e a validação serão fornecidos pelo servidor.'
 ]};
 const copy = <T>(value: T): T => structuredClone(value);
+export const presentationCatalog = (): Catalog => copy(product);
 const newid = () => crypto.randomUUID();
 const iso = (time: number) => new Date(time).toISOString();
 const empty = (): DemoData => ({customers:[],sessionId:null,licenses:{},downloads:{},orders:[]});
@@ -38,7 +43,7 @@ export class MockBackend {
   private write(data: DemoData): void { this.storage.setItem(KEY, JSON.stringify(data)); }
   private customer(data: DemoData): Customer { const c=data.customers.find(x=>x.id===data.sessionId); if (!c) throw new Error('Entre na sua conta de demonstração.'); return c; }
   private sessionOf(customer: Customer): Session { return {customer:copy(customer),csrfToken:'demo-token'}; }
-  catalog(): Catalog { return copy(product); }
+  catalog(): Catalog { return presentationCatalog(); }
   evaluationTerms(): EvaluationTerms { return copy(terms); }
   session(): Session | null { const d=this.read(); const u=d.customers.find(c=>c.id===d.sessionId); return u ? this.sessionOf(u) : null; }
   login(req: LoginRequest): Session {

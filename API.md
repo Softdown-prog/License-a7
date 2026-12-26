@@ -29,13 +29,13 @@ Catalog:
 ```json
 {
   "productId": "a7-suite",
-  "name": "A7 — Softdown Game Development Suite",
-  "description": "Pacote de desenvolvimento de jogos",
+  "name": "A7 — Plataforma integrada de desenvolvimento de jogos",
+  "description": "Plataforma integrada de desenvolvimento de jogos",
   "tools": [{"id":"asset-forge","name":"Asset Forge 2D","category":"Arte procedural","description":"Descrição aprovada"}],
   "plans": [{"id":"personal","name":"Pessoal","description":"Descrição aprovada","priceCents":null,"currency":"BRL","billing":"once","installations":null,"durationLabel":"Sob consulta","features":["Condições a combinar"]}]
 }
 ```
-PlanId: personal | commercial | subscription. billing: once | month. Preço e quantidade de instalações são nulos enquanto não definidos. As condições serão negociadas; a API deve rejeitar criação de pedido quando não houver preço aprovado.
+O `productId` identifica uma única plataforma. A lista `tools` descreve grupos de capacidades, não produtos comercializados separadamente. No modo `presentationOnly`, o front-end serve o catálogo local sem consultar a API. PlanId: personal | commercial | subscription. billing: once | month. Preço e quantidade de instalações são nulos enquanto não definidos. As condições serão negociadas; a API deve rejeitar criação de pedido quando não houver preço aprovado.
 
 Session:
 ```json

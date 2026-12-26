@@ -1,6 +1,6 @@
-# Demonstrações da suíte A7
+# Demonstrações da plataforma A7
 
-Acervo de materiais de apresentação das capacidades das ferramentas Softdown. Cada material deve identificar a ferramenta, a versão utilizada e a funcionalidade demonstrada.
+Acervo de materiais de apresentação das capacidades do A7 integrado da Softdown, incluindo produção procedural e 2D, cenas 3D, integração em tempo real em evolução, dados, automação e audiovisual. Cada material deve identificar a capacidade ou componente, a versão utilizada e a funcionalidade demonstrada.
 
 ## Organização
 

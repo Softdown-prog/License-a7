@@ -6,16 +6,17 @@ type Section = {heading: string; text: string};
 type InstitutionalPage = {eyebrow:string; title:string; introduction:string; sections:Section[]};
 const pages:Record<string,InstitutionalPage>={
   sobre:{
-    eyebrow:'INSTITUCIONAL',title:'Sobre a Softdown',introduction:'A Softdown desenvolve ferramentas voltadas à criação, organização e produção de recursos para jogos.',
+    eyebrow:'INSTITUCIONAL',title:'Sobre a Softdown',introduction:'A Softdown desenvolve o A7, uma plataforma integrada de tecnologias para a criação e produção de jogos.',
     sections:[
-      {heading:'Nossa atuação',text:'A suíte A7 reúne ferramentas de geração procedural, composição de assets, preparação de dados, pipelines de renderização e produção audiovisual. Nosso objetivo é facilitar etapas técnicas do desenvolvimento de jogos, respeitando a autonomia de cada projeto.'},
+      {heading:'Nossa atuação',text:'O A7 reúne geração procedural de assets, personagens, construção de mundos, preparação de dados, automação, renderização e produção audiovisual em um único ecossistema. O objetivo é apoiar a produção de jogos 2D e 3D, respeitando a autonomia de cada projeto.'},
+      {heading:'Integrações 3D em tempo real',text:'O fluxo integrado contempla CH Blender e a conexão em evolução do CH Unity e CH Unreal para produção em engines 3D. As versões e demonstrações disponíveis são confirmadas junto à Softdown.'},
       {heading:'Pesquisa e desenvolvimento',text:'O trabalho da Softdown é orientado à experimentação, documentação técnica e evolução contínua das ferramentas. A disponibilidade de cada recurso, versão e formato de entrega é informada na conversa de licenciamento.'},
       {heading:'Licenciamento',text:'Trabalhamos com modalidades que podem atender usos pessoais, projetos comerciais ou necessidades recorrentes. Cada proposta é analisada conforme o escopo e a finalidade apresentados pelo interessado.'}
     ]},
   licenciamento:{
-    eyebrow:'LICENCIAMENTO',title:'Como funciona o licenciamento',introduction:'As condições de uso são definidas em diálogo direto com a Softdown, de acordo com o projeto e as ferramentas pretendidas.',
+    eyebrow:'LICENCIAMENTO',title:'Como funciona o licenciamento',introduction:'As condições de uso são definidas em diálogo direto com a Softdown, de acordo com o projeto e o escopo de uso da plataforma A7.',
     sections:[
-      {heading:'1. Apresente sua necessidade',text:'Entre em contato informando o tipo de projeto, as ferramentas de interesse, a finalidade do uso e o ambiente em que pretende utilizá-las.'},
+      {heading:'1. Apresente sua necessidade',text:'Entre em contato informando o tipo de projeto, as capacidades de interesse, a finalidade do uso e o ambiente em que pretende utilizá-las.'},
       {heading:'2. Definição do escopo',text:'A proposta poderá estabelecer a modalidade de licença, os componentes abrangidos, limites de instalação, finalidade, prazo, condições de atualização e remuneração. Esses itens ainda não têm valores predefinidos neste catálogo.'},
       {heading:'3. Formalização',text:'As permissões de uso, distribuição e exploração comercial serão descritas no instrumento acordado pelas partes. O catálogo é informativo e, por si só, não concede uma licença de uso das ferramentas.'},
       {heading:'4. Entrega e acesso',text:'A forma de disponibilização das versões, identificação da licença e acesso aos arquivos será combinada na contratação. Este portal não realiza pagamentos nem libera downloads públicos nesta fase.'}
@@ -31,7 +32,8 @@ const pages:Record<string,InstitutionalPage>={
     ]}
 };
 const faqs:Section[]=[
-  {heading:'Quais ferramentas fazem parte da suíte?',text:'O catálogo identifica Asset Forge 2D, Dataset Forge, CH Blender e SoftVideo como ferramentas integrantes da suíte. Confirme a composição e as versões disponíveis na proposta.'},
+  {heading:'O A7 é uma plataforma ou vários produtos?',text:'O A7 é uma plataforma integrada. O catálogo apresenta suas capacidades: geração procedural, personagens, mundos, dados, automação, produção audiovisual e integração 3D. A composição, disponibilidade e versões são confirmadas na proposta.'},
+  {heading:'O A7 contempla Unity e Unreal?',text:'Sim, CH Unity e CH Unreal fazem parte do trabalho de integração 3D em tempo real. A disponibilidade e compatibilidade das integrações serão confirmadas na demonstração ou proposta.'},
   {heading:'Quanto custa uma licença?',text:'Os valores ainda não estão definidos publicamente. A Softdown recebe consultas para entender a modalidade, a finalidade e o escopo de cada projeto.'},
   {heading:'Posso comprar pelo site?',text:'Não nesta fase. O portal é de apresentação e contato; contratação e pagamento são combinados diretamente.'},
   {heading:'Uma licença permite uso comercial?',text:'As permissões comerciais dependem da modalidade e das condições estabelecidas no instrumento de licenciamento. A simples visita ao catálogo não autoriza exploração comercial.'},
@@ -45,7 +47,7 @@ const faqs:Section[]=[
       @for(item of faqs;track item.heading){<details class="panel faq-item"><summary>{{item.heading}}</summary><p>{{item.text}}</p></details>}
     </section>
   }@else if(key==='contato'){
-    <section class="panel contact-panel institutional-body"><p class="eyebrow">CONTATO COMERCIAL</p><h2>Fale com a Softdown</h2><p>Para informações sobre o pacote A7, modalidades ou avaliação, envie uma mensagem descrevendo seu projeto e as ferramentas de interesse.</p><p><a class="contact-mail" [href]="mail">{{email}}</a></p><a class="btn primary" [href]="mail">Abrir e-mail de contato →</a><p class="fine">Não envie senhas, tokens ou informações de pagamento por esta página.</p></section>
+    <section class="panel contact-panel institutional-body"><p class="eyebrow">CONTATO COMERCIAL</p><h2>Fale com a Softdown</h2><p>Para informações sobre a plataforma A7, modalidades ou avaliação, envie uma mensagem descrevendo seu projeto e as ferramentas de interesse.</p><p><a class="contact-mail" [href]="mail">{{email}}</a></p><a class="btn primary" [href]="mail">Abrir e-mail de contato →</a><p class="fine">Não envie senhas, tokens ou informações de pagamento por esta página.</p></section>
   }@else{
     <section class="institutional-body institutional-sections">
       @for(item of page.sections;track item.heading){<article class="panel"><h2>{{item.heading}}</h2><p>{{item.text}}</p></article>}

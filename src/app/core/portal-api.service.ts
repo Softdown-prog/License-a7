@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { MockBackend, type StorageLike } from './mock-backend';
+import { MockBackend, presentationCatalog, type StorageLike } from './mock-backend';
 import type { Catalog, CheckoutRequest, CheckoutResponse, Customer, DownloadRecord, EvaluationTerms, License, LoginRequest, Order, RegisterRequest, Session, SignedDownload, TrialRequest, TrialResponse } from './models';
 
 class MemoryStorage implements StorageLike {
@@ -28,7 +28,7 @@ export class PortalApi {
     return firstValueFrom(this.http.post<T>(this.endpoint(path),body,{withCredentials:true,headers}));
   }
   private saveSession(value:Session|null): Session|null {this.csrfToken=value?.csrfToken??null;return value;}
-  async catalog():Promise<Catalog> {return this.mock?this.mock.catalog():this.get<Catalog>(this.paths.catalog);}
+  async catalog():Promise<Catalog> {return environment.presentationOnly?presentationCatalog():this.mock?this.mock.catalog():this.get<Catalog>(this.paths.catalog);}
   async session():Promise<Customer|null> {
     if(this.mock)return this.saveSession(this.mock.session())?.customer??null;
     try {return this.saveSession(await this.get<Session>(this.paths.session))?.customer??null;}

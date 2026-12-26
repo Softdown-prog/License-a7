@@ -17,10 +17,10 @@ import { CookieNoticeComponent } from './cookie-notice.component';
         @else {<a class="btn small secondary" routerLink="/entrar">Entrar</a>}
       </div>}
     </div></header>
-    @if(demo){<div class="demo-banner">CATÁLOGO DEMONSTRATIVO · Licenciamento sob consulta; sem pagamento online.</div>}
+    @if(presentationOnly){<div class="demo-banner">CATÁLOGO INSTITUCIONAL · Licenciamento sob consulta; sem pagamento online.</div>}@else if(demo){<div class="demo-banner">AMBIENTE DEMONSTRATIVO · Sem pagamento online.</div>}
     @if(error()){<div class="shell"><p class="notice error" role="alert">{{error()}}</p></div>}
     <main id="conteudo" class="shell main"><router-outlet /></main>
-    <footer class="footer"><div class="shell footer-inner"><div><strong>Softdown</strong><p>Ferramentas para quem constrói jogos.</p></div><div class="footer-links"><a routerLink="/">Catálogo</a>@if(!presentationOnly){<a routerLink="/avaliacao">Avaliação de 30 dias</a><a routerLink="/cliente">Minhas licenças</a>}<a routerLink="/sobre">Sobre</a><a routerLink="/licenciamento">Licenciamento</a><a routerLink="/faq">FAQ</a><a routerLink="/privacidade">Privacidade</a><a routerLink="/contato">Contato</a><a [href]="contactHref">{{email}}</a></div><span>© {{year}} Softdown</span></div></footer>
+    <footer class="footer"><div class="shell footer-inner"><div><strong>Softdown</strong><p>A7 · Plataforma integrada para desenvolvimento de jogos.</p></div><div class="footer-links"><a routerLink="/">Catálogo</a>@if(!presentationOnly){<a routerLink="/avaliacao">Avaliação de 30 dias</a><a routerLink="/cliente">Minhas licenças</a>}<a routerLink="/sobre">Sobre</a><a routerLink="/licenciamento">Licenciamento</a><a routerLink="/faq">FAQ</a><a routerLink="/privacidade">Privacidade</a><a routerLink="/contato">Contato</a><a [href]="contactHref">{{email}}</a></div><span>© {{year}} Softdown</span></div></footer>
     <sd-cookie-notice />
   `
 })

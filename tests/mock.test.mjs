@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {NOTICE_KEY, noticeDismissed, rememberNotice} from '../src/app/core/notice-preference.ts';
-import {MockBackend} from '../src/app/core/mock-backend.ts';
+import {MockBackend, presentationCatalog} from '../src/app/core/mock-backend.ts';
 import {hasDownloadAccess, safeInternalPath, trustedHttpsUrl, validateSignedDownload} from '../src/app/core/security.ts';
 
 function setup(){
@@ -11,8 +11,8 @@ function setup(){
   return {backend,storage,advance:ms=>now+=ms};
 }
 const req={name:'Pessoa Teste',email:'teste@example.invalid',password:'demo-only-123'};
-test('catálogo tem quatro ferramentas, três planos e condições comerciais indefinidas',()=>{
-  const {backend:b}=setup(),c=b.catalog();assert.equal(c.tools.length,4);assert.equal(c.plans.length,3);
+test('catálogo apresenta um produto integrado, oito capacidades, três planos e condições indefinidas',()=>{
+  const {backend:b}=setup(),c=b.catalog();assert.equal(c.productId,'a7-suite');assert.match(c.name,/Plataforma integrada/);assert.equal(c.tools.length,8);assert.equal(new Set(c.tools.map(t=>t.id)).size,8);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/CH Unity e CH Unreal/);assert.match(c.tools.find(t=>t.id==='realtime-3d').description,/em desenvolvimento/);assert.equal(c.plans.length,3);
   assert.ok(c.plans.every(p=>p.priceCents===null && p.installations===null));
   c.plans[0].priceCents=0;assert.equal(b.catalog().plans[0].priceCents,null);
 });
@@ -69,7 +69,8 @@ test('apresentação pública sem checkout e com páginas institucionais',()=>{
   const env=read('../src/environments/environment.ts'),prod=read('../src/environments/environment.production.ts');
   assert.match(env,/presentationOnly: true/);assert.match(prod,/presentationOnly: true/);
   assert.match(env,/softloady@gmail\.com/);assert.match(prod,/softloady@gmail\.com/);
-  const catalog=read('../src/app/pages/catalog.component.ts');assert.match(catalog,/Sob consulta/);assert.doesNotMatch(catalog,/priceCents|\['\/checkout'/);
+  const api=read('../src/app/core/portal-api.service.ts');assert.match(api,/environment\.presentationOnly\?presentationCatalog\(\)/);assert.equal(presentationCatalog().productId,'a7-suite');
+  const catalog=read('../src/app/pages/catalog.component.ts');assert.doesNotMatch(catalog,/Quatro ferramentas/);assert.match(catalog,/Sob consulta/);assert.doesNotMatch(catalog,/priceCents|\['\/checkout'/);
 });
 
 test('aviso de privacidade guarda somente preferência de fechamento e tolera armazenamento indisponível',()=>{
