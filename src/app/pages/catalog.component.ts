@@ -10,16 +10,19 @@ import { formatError } from '../core/security';
   <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> SOFTDOWN / DEVELOPER TOOLS</p>
   <h1>A7: da criação<br><em>ao jogo.</em></h1>
   <p>Uma plataforma integrada de desenvolvimento de jogos, da criação procedural de assets à construção de mundos, automação e integração com engines 3D em tempo real.</p>
-  <div class="actions"><a href="#planos" class="btn primary" (click)="goPlans($event)">Explorar licenças <span aria-hidden="true">↗</span></a><a routerLink="/demonstracoes" class="btn secondary">Ver demonstrações</a><a [href]="contact()" class="btn secondary">Informações comerciais</a></div>
+  <div class="actions"><a [href]="contact()" class="btn primary">Solicitar informações <span aria-hidden="true">→</span></a><a routerLink="/demonstracoes" class="btn secondary">Ver demonstrações</a><a href="#planos" class="btn secondary" (click)="goPlans($event)">Explorar licenças</a></div>
   <p class="meta">Uma plataforma · Licenciamento sob consulta · Negociação direta</p></div>
-  <div class="hero-visual" aria-hidden="true"><div class="visual-top"><span>SOFTDOWN / A7 INTEGRADO</span><span class="status-dot"></span></div><div class="visual-grid"><div class="scene scene-1"><span>2D</span><div class="isometric"></div><small>ASSETS</small></div><div class="scene scene-2"><span>3D</span><div class="sphere"></div><small>UNITY · UNREAL</small></div><div class="scene scene-3"><span>IA / DATA</span><div class="dataset-grid"></div><small>AUTOMAÇÃO</small></div><div class="scene scene-4"><span>VIDEO</span><div class="timeline-graphic"><i></i><i></i><i></i></div><small>RENDER</small></div></div><div class="visual-footer"><span>2D → 3D</span><span>UM FLUXO INTEGRADO</span></div></div>
+  <div class="hero-visual"><div class="visual-top"><span>SOFTDOWN / A7 INTEGRADO</span><span class="status-dot"></span></div><figure class="hero-figure"><img src="/demonstracoes/mundos-3d/mundo-refinado.jpg" alt="Vila litorânea 3D com porto, casas, vegetação e barco, gerada com receitas do CH Blender" width="1280" height="720"><figcaption>Cena produzida com as ferramentas do A7. <a routerLink="/demonstracoes">Ver demonstrações →</a></figcaption></figure><div class="visual-footer"><span>2D → 3D</span><span>UM FLUXO INTEGRADO</span></div></div>
 </section>
 @if(loading()){<section class="panel" aria-busy="true"><p>Carregando catálogo…</p></section>}
 @else if(error()){<section class="panel"><p role="alert" class="notice error">{{error()}}</p><button class="btn secondary" (click)="load()">Tentar novamente</button></section>}
 @else if(catalog();as data){
 <section class="section"><div class="section-head"><div><p class="eyebrow">A PLATAFORMA</p><h2>Um ecossistema, várias capacidades.</h2><p>{{data.description}}</p></div></div><div class="tool-grid">
-@for(tool of data.tools;track tool.id){<article class="panel tool-card"><p class="eyebrow">{{tool.category}}</p><h3>{{tool.name}}</h3><p>{{tool.description}}</p><span class="chip">Capacidade do ecossistema</span></article>}
+@for(tool of data.tools;track tool.id){<article class="panel tool-card"><p class="eyebrow">{{tool.category}}</p><h3>{{tool.name}}</h3><p>{{tool.description}}</p>@if(demoTools.has(tool.id)){<a class="tool-demo-link" routerLink="/demonstracoes">Ver demonstração <span aria-hidden="true">→</span></a>}</article>}
 </div><p class="fine">As integrações CH Unity e CH Unreal estão em evolução. Disponibilidade, compatibilidade e entregáveis de cada versão são confirmados em negociação.</p></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">LICENCIAMENTO</p><h2>Como funciona o licenciamento</h2><p>As condições de uso são definidas em diálogo direto com a Softdown, de acordo com o projeto e o escopo de uso da plataforma A7.</p></div><a class="btn secondary" routerLink="/licenciamento">Processo completo →</a></div><div class="steps-grid">
+@for(step of steps;track step.heading){<article class="panel step-card"><h3>{{step.heading}}</h3><p>{{step.text}}</p></article>}
+</div></section>
 <section id="planos" class="section plans-section"><div class="section-head"><div><p class="eyebrow">LICENÇAS</p><h2>Escolha como você cria.</h2><p>Compare as modalidades disponíveis. Valores, prazo, instalações e condições são combinados diretamente com a Softdown.</p></div></div>
 <div class="plan-grid">
 @for(plan of data.plans;track plan.id){
@@ -27,6 +30,7 @@ import { formatError } from '../core/security';
   @if(plan.id==='commercial'){<span class="featured-label">PARA PROJETOS COMERCIAIS</span>}
   <h3>{{plan.name}}</h3><p class="plan-description">{{plan.description}}</p>
   <div class="price consult">Sob consulta <small>Condições mediante negociação</small></div>
+  <ul class="feature-list">@for(feature of plan.features;track feature){<li>{{feature}}</li>}</ul>
   <p class="fine">Escopo, permissões e validade definidos na proposta de licenciamento.</p>
   <a class="btn block" [class.primary]="plan.id==='commercial'" [class.secondary]="plan.id!=='commercial'" [href]="contact(plan.name)">Solicitar informações <span>→</span></a>
 </article>}
@@ -36,6 +40,13 @@ import { formatError } from '../core/security';
 export class CatalogComponent {
   private api=inject(PortalApi);
   readonly email=environment.contactEmail;
+  readonly demoTools=new Set(['ch-blender','world-building']);
+  readonly steps=[
+    {heading:'1. Apresente sua necessidade',text:'Entre em contato informando o tipo de projeto, as capacidades de interesse, a finalidade do uso e o ambiente em que pretende utilizá-las.'},
+    {heading:'2. Definição do escopo',text:'A proposta poderá estabelecer a modalidade de licença, os componentes abrangidos, limites de instalação, finalidade, prazo, condições de atualização e remuneração.'},
+    {heading:'3. Formalização',text:'As permissões de uso, distribuição e exploração comercial serão descritas no instrumento acordado pelas partes.'},
+    {heading:'4. Entrega e acesso',text:'A forma de disponibilização das versões, identificação da licença e acesso aos arquivos será combinada na contratação.'}
+  ];
   contact(plan?:string):string{return 'mailto:'+this.email+'?subject='+encodeURIComponent(plan?'Licenciamento A7 - '+plan:'Informações de licenciamento A7');}
   readonly catalog=signal<Catalog|null>(null);readonly loading=signal(true);readonly error=signal('');
   constructor(){void this.load();}

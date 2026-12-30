@@ -20,9 +20,9 @@ const product: Catalog = {
     {id:'infrastructure',name:'Infraestrutura de desenvolvimento',category:'09 / FLUXO DE TRABALHO',description:'Recursos de painel, Data Library, utilitários técnicos e organização de processos para apoiar o fluxo integrado.'}
   ],
   plans: [
-    {id:'personal',name:'Pessoal',description:'Experimentos, estudo e projetos pessoais não comerciais.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Escopo, validade e instalações a combinar']},
-    {id:'commercial',name:'Comercial por projeto',description:'Para licenciar um projeto comercial identificado.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Escopo, validade e instalações a combinar']},
-    {id:'subscription',name:'Assinatura',description:'Para quem precisa utilizar o pacote de forma recorrente.',priceCents:null,currency:'BRL',billing:'month',installations:null,durationLabel:'Condições sob consulta',features:['Escopo, validade e instalações a combinar']}
+    {id:'personal',name:'Pessoal',description:'Experimentos, estudo e projetos pessoais não comerciais.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Finalidade pessoal e não comercial','Análise de escopo sem compromisso','Proposta com condições definidas em negociação','Formalização por instrumento próprio']},
+    {id:'commercial',name:'Comercial por projeto',description:'Para licenciar um projeto comercial identificado.',priceCents:null,currency:'BRL',billing:'once',installations:null,durationLabel:'Condições sob consulta',features:['Licença vinculada a um projeto comercial identificado','Análise de escopo sem compromisso','Proposta com condições definidas em negociação','Formalização por instrumento próprio']},
+    {id:'subscription',name:'Assinatura',description:'Para quem precisa utilizar o pacote de forma recorrente.',priceCents:null,currency:'BRL',billing:'month',installations:null,durationLabel:'Condições sob consulta',features:['Uso recorrente do pacote','Análise de escopo sem compromisso','Proposta com condições definidas em negociação','Formalização por instrumento próprio']}
   ]
 };
 const terms: EvaluationTerms = {version:'demo-1',title:'Termos de avaliação — demonstração',clauses:[
